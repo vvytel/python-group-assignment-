@@ -1,0 +1,50 @@
+======================================================================
+YOUTUBE TO MP3 & PLAYLIST MANAGER - COMMAND REFERENCE
+======================================================================
+
+0. ACTIVATE ENVIRONMENT (Run once per new terminal session)
+source venv/bin/activate
+
+----------------------------------------------------------------------
+1. DOWNLOAD COMMANDS
+----------------------------------------------------------------------
+# Download video or playlist to data/mp3/ only:
+python main.py download "<youtube_url>"
+
+# Download video or playlist AND automatically add to a playlist:
+python main.py download "<youtube_url>" <playlist_name>
+
+python main.py download "https://youtube.com/playlist?list=PLdrI8ZufAO-w&si=rZfi11o45U0ngbIo" Fifa Playlist
+
+
+
+----------------------------------------------------------------------
+2. PLAYLIST MANAGEMENT COMMANDS (CRUD)
+----------------------------------------------------------------------
+# Create a new empty playlist:
+python main.py create <playlist_name>
+
+# List all saved playlists:
+python main.py list
+
+# View all tracks inside a playlist:
+python main.py view <playlist_name>
+
+# Add an existing MP3 (from data/mp3/) to a playlist:
+python main.py add <playlist_name> <filename.mp3>
+
+# Remove a track from a playlist (keeps MP3 file in data/mp3/):
+python main.py remove <playlist_name> <filename.mp3>
+
+# Delete an entire playlist (keeps MP3 files in data/mp3/):
+python main.py delete <playlist_name>
+
+----------------------------------------------------------------------
+3. HELPER TERMINAL COMMANDS
+----------------------------------------------------------------------
+# List all downloaded MP3 files:
+ls data/mp3/
+
+# Check MP3 audio bitrate and ID3 metadata tags:
+ffprobe -hide_banner data/mp3/<filename.mp3>
+

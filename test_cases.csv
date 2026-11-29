@@ -1,0 +1,19 @@
+Test ID,Feature / Module,   Test Case Title,    Pre-conditions,Command / Input Executed,    Expected Result,Actual Result,  Status
+
+TC-01: Environment Setup,Verify FFmpeg and yt-dlp installation,venv activated; ffmpeg installed via apt,ffmpeg -version && yt-dlp --version,Outputs FFmpeg version and yt-dlp version with no errors,Both versions printed cleanly,PASS
+
+TC-02: YouTube Downloader,Download YouTube audio & convert to MP3,Active internet; data/mp3/ exists,"python main.py download ""<youtube_url>"" dance",Downloads and converts audio to 192kbps MP3 with ID3 tags & cover art,MP3 files created with metadata and thumbnails,PASS
+
+TC-03: Interrupt Handling,Safely abort active batch download,Multi-track download running in terminal,Ctrl + C,Process stops cleanly; completed MP3s remain intact,Stopped cleanly; finished tracks intact in data/mp3/,PASS
+
+TC-04: Playlist (Create),Create a new .m3u playlist,dance.m3u does not exist,python main.py create dance,Creates data/playlists/dance.m3u with #EXTM3U header,Created playlist 'dance'.,PASS
+
+TC-05: Playlist (Update - Add),Add existing MP3 track to playlist,dance.m3u and target MP3 exist,python main.py add dance Stereo_Love_Remastered_Version.mp3,Appends ../mp3/Stereo_Love_Remastered_Version.mp3 to dance.m3u,Track added to playlist,PASS
+
+TC-06: Playlist (Read - View),View all tracks inside a playlist,dance.m3u contains tracks,python main.py view dance,Lists all relative MP3 paths stored in dance.m3u,Displayed added tracks accurately,PASS
+
+TC-07: Playlist (Update - Remove),Remove a single track from a playlist,dance.m3u contains multiple tracks,python main.py remove dance Stereo_Love_Remastered_Version.mp3,Removes target track from dance.m3u while keeping others,Track removed; remaining track intact,PASS
+
+TC-08: Playlist (Delete),Delete an entire playlist file,dance.m3u exists,python main.py delete dance,Deletes dance.m3u and removes it from playlist list,Deleted playlist 'dance'.,PASS
+
+TC-09: Data Integrity,Verify MP3 library persists after playlist deletion,Playlist dance deleted in TC-08,ls data/mp3/,All .mp3 files remain untouched inside data/mp3/,All .mp3 files remained intact,PASS
