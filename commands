@@ -30,6 +30,11 @@ python main.py list
 # View all tracks inside a playlist:
 python main.py view <playlist_name>
 
+# Create New playlist from YT playlist link 
+python main.py download <youtube_url> <playlist_name>
+
+
+
 # Add an existing MP3 (from data/mp3/) to a playlist:
 python main.py add <playlist_name> <filename.mp3>
 
@@ -49,9 +54,18 @@ ls data/mp3/
 ffprobe -hide_banner data/mp3/<filename.mp3>
 
 
-# Requirements
+# Requirements for new device setup 
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
+# if previous doenst work or if you need to get rid of older venv 
+./venv/bin/pip install -r requirements.txt
 
-./venv/bin/pip install imageio-ffmpeg
+rm -rf venv
+python3.14 -m venv venv
+./venv/bin/pip install -r requirements.txt
+
+
+Fix 1: Add 'nocheckcertificate': True in youtube_to_mp3.py (Fastest Permanent Fix for Any Mac/Windows PC)
+
+Open youtube_to_mp3.py in VS Code and add 'nocheckcertificate': True, inside your ydl_opts dictionary:
