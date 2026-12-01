@@ -16,7 +16,7 @@ python main.py download "<youtube_url>" <playlist_name>
 
 python main.py download "https://youtube.com/playlist?list=PLdrI8ZufAO-w&si=rZfi11o45U0ngbIo" Fifa Playlist
 
-
+python main.py download "https://youtube.com/playlist?list=PLW622dMRjEZI&si=4Wkp1O4sTYSyp-zc" Test Playlist
 
 ----------------------------------------------------------------------
 2. PLAYLIST MANAGEMENT COMMANDS (CRUD)
@@ -29,6 +29,7 @@ python main.py list
 
 # View all tracks inside a playlist:
 python main.py view <playlist_name>
+
 
 # Add an existing MP3 (from data/mp3/) to a playlist:
 python main.py add <playlist_name> <filename.mp3>
@@ -49,9 +50,25 @@ ls data/mp3/
 ffprobe -hide_banner data/mp3/<filename.mp3>
 
 
-# Requirements
+# Requirements for new device setup 
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
+# if previous doenst work or if you need to get rid of older venv 
+./venv/bin/pip install -r requirements.txt
 
-./venv/bin/pip install imageio-ffmpeg
+
+# windows setup
+.\venv\Scripts\pip install -r requirements.txt
+
+Press Ctrl + Shift + P in VS Code, select Python: Select Interpreter, and choose .\venv\Scripts\python.exe.
+
+.\venv\Scripts\python main.py
+
+# windows setup alt
+
+rm -rf venv
+
+python3.14 -m venv venv
+
+./venv/bin/pip install -r requirements.txt
