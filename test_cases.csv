@@ -17,3 +17,5 @@ TC-07: Playlist (Update - Remove),Remove a single track from a playlist,dance.m3
 TC-08: Playlist (Delete),Delete an entire playlist file,dance.m3u exists,python main.py delete dance,Deletes dance.m3u and removes it from playlist list,Deleted playlist 'dance'.,PASS
 
 TC-09: Data Integrity,Verify MP3 library persists after playlist deletion,Playlist dance deleted in TC-08,ls data/mp3/,All .mp3 files remain untouched inside data/mp3/,All .mp3 files remained intact,PASS
+
+TC-10: Data Integrity,Verify MP3 library persists after cloning git and code to new computer,New OS Code Test,ls data/mp3/,All files donwload but are not converting to mp3/mp3/,All files not being converted to mp3 missing ffmpeg,FAIL

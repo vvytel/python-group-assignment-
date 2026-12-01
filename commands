@@ -48,3 +48,10 @@ ls data/mp3/
 # Check MP3 audio bitrate and ID3 metadata tags:
 ffprobe -hide_banner data/mp3/<filename.mp3>
 
+
+# Requirements
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+
+./venv/bin/pip install imageio-ffmpeg
