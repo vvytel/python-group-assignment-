@@ -13,6 +13,7 @@ def download_audio(url, progress_hook=None):
         'restrictfilenames': True,  # Removes characters that break MP3 players
         'noplaylist': 'playlist?' not in url,  # Downloads single track unless URL is an explicit playlist
         'writethumbnail': True,     # Embeds album art for iPods
+        'nocheckcertificate': True,
         'ffmpeg_location': imageio_ffmpeg.get_ffmpeg_exe(),
         'postprocessors': [
             {
